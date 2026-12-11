@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NRCen-EM Portal</title>
+<meta name="description" content="Naval Reserve Center Eastern Mindanao - Personnel Management System">
+<meta name="theme-color" content="#0b1f44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b1f44'/%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M8.5 12l2.5 2.5 4.5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1f44; overflow: hidden; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+  #load { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          color: #fff; font: 600 15px/1.5 "Open Sans", Arial, sans-serif; background: #0b1f44; transition: opacity .4s; }
+  #load b { font: 800 22px Montserrat, Arial, sans-serif; letter-spacing: .02em; }
+  #load a { color: #9cc3ff; margin-top: 14px; font-size: 13px; display: none; }
+  .spin { width: 34px; height: 34px; border: 3px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%;
+          animation: s 0.9s linear infinite; margin-bottom: 16px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="load"><div class="spin"></div><b>NRCen-EM</b>Personnel Management System<a id="direct" href="#">Taking long? Open the portal directly</a></div>
+<iframe id="app" title="NRCen-EM Portal" allow="camera; clipboard-write; fullscreen"></iframe>
+<script>
+  // Live NRCen-EM Portal web app (Apps Script deployment). Query strings such as the sign-up return (?signup=...) are passed on.
+  var APP = 'https://script.google.com/macros/s/AKfycby4zHXG1az1ceBvAg_xgoS5cYi9BLPy-7ev7fPapQGXgByunRKGS67x6GaZGi8CJwyTnw/exec';
+  var src = APP + (location.search || '') + (location.hash || '');
+  var f = document.getElementById('app'), L = document.getElementById('load'), d = document.getElementById('direct');
+  d.href = src;
+  f.addEventListener('load', function () { L.style.opacity = 0; setTimeout(function () { L.style.display = 'none'; }, 400); });
+  setTimeout(function () { d.style.display = 'block'; }, 12000);
+  f.src = src;
+</script>
+</body>
+</html>
